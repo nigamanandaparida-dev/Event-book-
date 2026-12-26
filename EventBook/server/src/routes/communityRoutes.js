@@ -1,0 +1,1 @@
+import {Router} from "express";import {protect} from "../middleware/auth.js";import {submitFeedback,listMessages,sendMessage} from "../controllers/communityController.js";const router=Router();router.post("/feedback",protect,submitFeedback);router.get("/inbox",protect,listMessages);router.post("/inbox",protect,sendMessage);export default router;

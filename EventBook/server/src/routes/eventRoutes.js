@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { protect, organizerOnly } from "../middleware/auth.js";
+import { listEvents, getEvent, createEvent, updateEvent, deleteEvent, registerForEvent, cancelRegistration, myRegistrations, attendees } from "../controllers/eventController.js";
+const router = Router();
+router.get("/", listEvents);
+router.get("/my-registrations", protect, myRegistrations);
+router.get("/:id/attendees", protect, organizerOnly, attendees);
+router.get("/:id", getEvent);
+router.post("/", protect, organizerOnly, createEvent);
+router.put("/:id", protect, organizerOnly, updateEvent);
+router.delete("/:id", protect, organizerOnly, deleteEvent);
+router.post("/:id/register", protect, registerForEvent);
+router.delete("/:id/register", protect, cancelRegistration);
+export default router;
